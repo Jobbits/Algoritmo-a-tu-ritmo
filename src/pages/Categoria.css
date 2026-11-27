@@ -1,0 +1,41 @@
+.categoria__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); /* 60 % / 40 % */
+  gap: var(--space-4);
+  margin: var(--space-2) 0 var(--space-5);
+  align-items: start;
+}
+
+.categoria__steps,
+.categoria__side {
+  padding: 1.5rem 1.5rem 1.5rem;
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+}
+/* Columna derecha: solo el video. Se mantiene visible al desplegar los pasos. */
+.categoria__side {
+  align-self: center;
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.categoria__h2 {
+  margin: 0 0 var(--space-4) var(--space-3);
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+}
+
+/* Versión celular: pasos → video → descarga */
+@media (max-width: 960px) {
+  .categoria__grid {
+    grid-template-columns: 1fr;
+  }
+  .categoria__steps {
+    padding: 1.1rem 0.75rem;
+  }
+  .categoria__side {
+    position: static;
+  }
+}

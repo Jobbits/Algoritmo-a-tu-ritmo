@@ -1,0 +1,101 @@
+/* =========================================================
+   Design tokens — Campaña "Tú decides, Algoritmo a tu ritmo"
+   Colores obligatorios (PDF de pautas):
+     Azul Entel    #002EFF  rgb(0, 46, 255)
+     Naranja Entel #FF3D00  rgb(255, 61, 0)
+     Blanco        #FFFFFF
+   Tipografías: Barlow (principal) · Inter (entornos digitales)
+   ========================================================= */
+:root {
+  /* --- Marca --- */
+  --entel-blue: #002eff;
+  --entel-orange: #ff3d00;
+  --white: #ffffff;
+
+  /* --- Escala de azules (derivada del Azul Entel) --- */
+  --blue-25: #f7f9ff;
+  --blue-50: #eef2ff;
+  --blue-100: #dfe6ff;
+  --blue-200: #c2d0ff;
+  --blue-300: #93a9ff;
+  --blue-400: #5b7cff;
+  --blue-500: #2b52ff;
+  --blue-600: var(--entel-blue);
+  --blue-700: #0026d6;
+  --blue-800: #0b20a3;
+  --blue-900: #0a1670; /* títulos (azul oscuro) */
+  --blue-950: #060d45;
+
+  /* --- Escala de naranjas (acentos) --- */
+  --orange-100: #ffe3d9;
+  --orange-400: #ff7a3d;
+  --orange-500: var(--entel-orange);
+
+  /* --- Pilares de campaña --- */
+  --lilac-100: #efe9ff;
+  --lilac-200: #e2d7ff;
+  --lilac-600: #7b4dff;
+  --sky-100: #e3f2ff;
+
+  /* --- Neutros --- */
+  --ink-900: #141a33;
+  --ink-700: #3a4262;
+  --ink-500: #5f6785;
+  --ink-300: #a9afc6;
+  --line: #e4e9f7;
+  --success-100: #e6f8e3;
+  --success-500: #3bb54a;
+  --success-700: #1f8a2e;
+  --danger-100: #ffe8e3;
+  --danger-600: #d63a1a;
+
+  /* --- Semánticos --- */
+  --color-bg: #f5f8ff;
+  --color-surface: var(--white);
+  --color-title: var(--blue-900);
+  --color-text: var(--ink-700);
+  --color-muted: var(--ink-500);
+  --color-primary: var(--entel-blue);
+  --color-primary-hover: var(--blue-700);
+  --color-accent: var(--entel-orange);
+  --color-focus: var(--entel-orange);
+
+  /* --- Gradientes --- */
+  --grad-primary: linear-gradient(135deg, #0a3cff 0%, #0024c9 100%);
+  --grad-hero: radial-gradient(120% 90% at 85% 10%, #dfe7ff 0%, rgba(223, 231, 255, 0) 60%),
+    linear-gradient(180deg, #f2f5ff 0%, #eaf0ff 100%);
+  --grad-soft: linear-gradient(180deg, #ffffff 0%, #f1f4ff 100%);
+
+  /* --- Tipografía --- */
+  --font-display: 'Barlow', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --fs-2xl: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+  --fs-3xl: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+  --fs-hero: clamp(2.5rem, 1.6rem + 3.8vw, 4.75rem);
+
+  /* --- Espaciado, radios y sombras --- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 2px 8px rgba(10, 22, 112, 0.06);
+  --shadow-md: 0 10px 30px rgba(10, 22, 112, 0.08);
+  --shadow-lg: 0 18px 50px rgba(0, 38, 214, 0.18);
+
+  --container: 1360px;
+  --header-h: 84px;
+  --ease: cubic-bezier(0.22, 0.8, 0.3, 1);
+}
