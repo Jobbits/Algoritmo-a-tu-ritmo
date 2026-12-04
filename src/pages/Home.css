@@ -238,8 +238,10 @@
 /* ================= RESPONSIVE ================= */
 @media (max-width: 1180px) {
   .home-hero__media {
-    width: 42%;
-    opacity: 0.95;
+   top: auto !important;
+  bottom: 0 !important;
+  width: min(30%, 600px) !important; /* ← ancho máximo */
+  height: 60% !important;  
   }
   .home-cards {
     grid-template-columns: repeat(2, minmax(0, 360px));

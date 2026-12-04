@@ -44,9 +44,6 @@
   border-radius: var(--radius-md);
   text-align: center;
 }
-.pilar-tab--convivencia {
-  grid-column: span 2;
-}
 .pilar-tab strong {
   display: inline-flex;
   align-items: center;
@@ -77,6 +74,12 @@
 .pilar-tab--sky svg {
   color: var(--color-primary);
 }
+.pilar-tab--amber {
+  background: linear-gradient(90deg, #fff1dc, #fff6e8);
+}
+.pilar-tab--amber svg {
+  color: #e07b00;
+}
 
 .story-grid {
   display: grid;
@@ -102,8 +105,69 @@
 }
 .story-card__media img {
   width: 100%;
-  aspect-ratio: 348 / 146;
+  aspect-ratio: 16 / 7;
   object-fit: cover;
+}
+.story-card__done {
+  position: absolute;
+  right: 0.75rem;
+  top: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--success-700);
+  color: var(--white);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+}
+.story-card__done.is-partial {
+  background: var(--blue-700);
+}
+.story-card.is-done {
+  border-color: var(--success-500);
+}
+.story-card__meta {
+  margin-bottom: 0.9rem;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--blue-700);
+}
+
+/* Puntos acumulados */
+.historias__score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-6);
+  margin-top: var(--space-4);
+  padding: 0.85rem 1.4rem;
+  border-radius: var(--radius-md);
+  background: var(--blue-50);
+  color: var(--ink-700);
+}
+.historias__score span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.historias__score strong {
+  color: var(--blue-950);
+}
+.historias__score span:nth-child(2) svg {
+  color: var(--success-700);
+}
+.historias__score-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: auto;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+.historias__score-link:hover {
+  text-decoration: underline;
 }
 .tag {
   position: absolute;
@@ -123,6 +187,21 @@
 .tag--sky {
   background: #d6ebff;
 }
+.tag--amber {
+  background: #ffe3b8;
+  color: #6b3d00;
+}
+.story-card__num {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.75rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background: rgba(6, 13, 69, 0.75);
+  color: var(--white);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
 .story-card__body {
   display: flex;
   flex-direction: column;
@@ -135,7 +214,7 @@
 }
 .story-card__body p {
   flex: 1;
-  margin: 0.6rem 0 1rem;
+  margin: 0.6rem 0 0.6rem;
   font-size: var(--fs-md);
   color: var(--ink-700);
 }
@@ -144,9 +223,6 @@
   .story-grid,
   .pilar-tabs {
     grid-template-columns: repeat(2, 1fr);
-  }
-  .pilar-tab--convivencia {
-    grid-column: span 2;
   }
 }
 @media (max-width: 700px) {
@@ -163,8 +239,5 @@
   .story-grid,
   .pilar-tabs {
     grid-template-columns: 1fr;
-  }
-  .pilar-tab--convivencia {
-    grid-column: auto;
   }
 }

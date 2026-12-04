@@ -274,9 +274,9 @@ export const categorias = [
   {
     slug: 'privacidad-y-cuentas',
     icon: 'privacidad',
-    cardTitle: 'Privacidad y cuentas',
+    cardTitle: 'Desinformación',
     cardText: 'Suplantación, accesos no autorizados o exposición de datos.',
-    title: 'Privacidad y cuentas',
+    title: 'Desinformación',
     intro: '¿Crees que alguien ingresó a tu cuenta o utilizó tus datos sin permiso? Sigue estos pasos para proteger tu información.',
     phone: '/img/phone-privacidad.jpg',
     pasos: [

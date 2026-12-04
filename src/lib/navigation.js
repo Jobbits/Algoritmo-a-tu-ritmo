@@ -1,4 +1,4 @@
-import { UsersRound, Heart, ShieldCheck } from 'lucide-react';
+import { UsersRound, Heart, ShieldCheck, SearchCheck } from 'lucide-react';
 
 /** Menú principal (PDF: Inicio · Ayuda · Experiencia · Cómic) */
 export const NAV = [
@@ -9,4 +9,9 @@ export const NAV = [
 ];
 
 /** Ícono de cada pilar de la campaña */
-export const PILAR_ICON = { convivencia: UsersRound, identidad: Heart, seguridad: ShieldCheck };
+export const PILAR_ICON = {
+  convivencia: UsersRound,
+  identidad: Heart,
+  seguridad: ShieldCheck,
+  informacion: SearchCheck,
+};

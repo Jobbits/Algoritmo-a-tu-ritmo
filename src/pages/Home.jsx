@@ -80,26 +80,6 @@ export default function Home() {
           ))}
         </ul>
       </section>
-
-      <section className="comic-access" aria-labelledby="comic-access-title">
-        <div className="container">
-          <div className="comic-access__card">
-            <img src={asset('/img/comic-hero.jpg')} alt="" className="comic-access__img" width="670" height="250" />
-            <div className="comic-access__body">
-              <span className="icon-box comic-access__icon">
-                <BookOpen size={28} aria-hidden="true" />
-              </span>
-              <div>
-                <h2 id="comic-access-title">Historias a tu ritmo</h2>
-                <p>Descubre historias sobre los retos que vivimos en internet y cómo podemos enfrentarlos.</p>
-              </div>
-            </div>
-            <Link to="/comic" className="btn btn--primary comic-access__btn">
-              Leer cómic <ArrowRight size={20} aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-      </section>
     </>
   );
 }

@@ -61,7 +61,7 @@ const BLOQUES = [
   },
   {
     icon: 'privacidad',
-    t: 'Privacidad y cuentas',
+    t: 'Desinformación',
     pasos: ['Cambia tus contraseñas.', 'Activa la verificación en dos pasos.', 'Revisa sesiones y dispositivos conectados.', 'Reporta perfiles falsos o accesos no autorizados.'],
     donde: ['Centro de ayuda de la plataforma.', 'Canales de recuperación de cuenta.', 'Orientación oficial.'],
     decir: 'Creo que entraron a mi cuenta y necesito recuperarla.',
@@ -381,7 +381,7 @@ export default function Guia({ printMode = false }) {
               <span>
                 <Lock size={30} strokeWidth={1.6} />
                 <span>
-                  <strong>Privacidad y cuentas</strong>Cómo proteger tus datos y recuperar el control.
+                  <strong>Desinformación</strong>Cómo proteger tus datos y recuperar el control.
                 </span>
               </span>
             </div>

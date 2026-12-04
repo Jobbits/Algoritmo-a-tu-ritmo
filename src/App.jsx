@@ -7,7 +7,7 @@ import Ayuda from './pages/Ayuda';
 import Categoria from './pages/Categoria';
 import Experiencia from './pages/Experiencia';
 import Historias from './pages/Historias';
-import Juego from './pages/Juego';
+import Juego, { Resultado } from './pages/Juego';
 import { ComicList, ComicViewer } from './pages/Comic';
 import Guia from './pages/Guia';
 import Info, { NotFound } from './pages/Info';
@@ -58,6 +58,7 @@ export default function App() {
           <Route path="experiencia" element={<Experiencia />} />
           <Route path="experiencia/historias" element={<Historias />} />
           <Route path="experiencia/historias/:id" element={<Juego />} />
+          <Route path="experiencia/resultado" element={<Resultado />} />
           <Route path="comic" element={<ComicList />} />
           <Route path="comic/:id" element={<ComicViewer />} />
           <Route path="guia" element={<Guia />} />

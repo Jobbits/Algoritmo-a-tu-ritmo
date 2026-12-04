@@ -1,0 +1,20 @@
+GIF DEL JUEGO "DENTRO DEL FEED"
+================================
+Copia aquí tus 6 GIF y renómbralos así (minúsculas, sin espacios).
+Abre cada GIF para confirmar si es del chico o de la chica antes de renombrarlo.
+
+CHICO (Historia 1 Convivencia y Historia 2 Seguridad)
+  chico-espera.gif       <- mientras no responde   (¿"ESPERA DE RESPUESTO"?)
+  chico-correcta.gif     <- respuesta correcta      (¿"RESPUESTACORRCTA1"?)
+  chico-incorrecta.gif   <- respuesta incorrecta    (¿"RESPUESTAINCORECTO"?)
+
+CHICA (Historia 3 Identidad y Historia 4 Información responsable)
+  chica-espera.gif       <- mientras no responde   (¿"ESPERADERESPUESTA"?)
+  chica-correcta.gif     <- respuesta correcta      (¿"RESPUEESTA CORRECTA"?)
+  chica-incorrecta.gif   <- respuesta incorrecta    (¿"RESPUESTAINCORECTA"?)
+
+IMPORTANTE: tus GIF pesan entre 22 y 43 MB cada uno (más de 200 MB en total).
+La página tardará mucho en cargar, sobre todo en celular.
+Recomendado: conviértelos a MP4 en https://ezgif.com/gif-to-mp4 (quedan en ~1-3 MB),
+guárdalos aquí como chico-espera.mp4, etc., y en src/data/historias.js cambia
+".gif" por ".mp4" en el bloque GIFS. El juego ya acepta .mp4 y .webm.
