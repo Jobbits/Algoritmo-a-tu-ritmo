@@ -8,7 +8,7 @@ import Categoria from './pages/Categoria';
 import Experiencia from './pages/Experiencia';
 import Historias from './pages/Historias';
 import Juego from './pages/Juego';
-import { ComicList, ComicPrint, ComicViewer } from './pages/Comic';
+import { ComicList, ComicViewer } from './pages/Comic';
 import Guia from './pages/Guia';
 import Info, { NotFound } from './pages/Info';
 
@@ -67,7 +67,6 @@ export default function App() {
         </Route>
         {/* Vistas de impresión usadas para generar los PDF descargables */}
         <Route path="imprimir/guia" element={<Guia printMode />} />
-        <Route path="imprimir/comic" element={<ComicPrint />} />
       </Routes>
     </HashRouter>
   );

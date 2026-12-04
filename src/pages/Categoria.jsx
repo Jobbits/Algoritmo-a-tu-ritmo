@@ -21,7 +21,7 @@ export default function Categoria() {
       />
 
       <div className="container">
-        <div className="categoria__grid">
+          <div className={`categoria__grid ${cat.video2 ? 'categoria__grid--dos' : ''}`}>
           <section className="categoria__steps" aria-labelledby="que-hacer">
             <h2 id="que-hacer" className="categoria__h2">
               ¿Qué puedes hacer?
@@ -31,6 +31,7 @@ export default function Categoria() {
 
           <aside className="categoria__side" aria-label="Video explicativo">
             <VideoCard video={cat.video} />
+            {cat.video2 && <VideoCard video={cat.video2} />}
           </aside>
         </div>
 

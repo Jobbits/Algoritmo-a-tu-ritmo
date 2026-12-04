@@ -1,42 +1,54 @@
 /* ---------- Hero "Necesito ayuda" ---------- */
 .ayuda-hero {
   position: relative;
-  min-height: 300px;
+  min-height: 500px;
   padding: var(--space-5) 0 var(--space-6);
+  display: flex;
+  flex-direction: column;
 }
 .ayuda-hero__media {
   position: absolute;
-  top: 0;
-  right: 0;
-  width: min(42%, 670px);
-  height: 300px;
+  z-index: 1;
+  top: var(--space-3);
+  bottom: 0;
+  /* se alinea con el borde derecho del contenedor (1360 px), no con el de la pantalla */
+  right: max(1.25rem, calc((100vw - var(--container)) / 2));
+  width: min(45%, 620px);
 }
 .ayuda-hero__media img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: left center;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 25%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 25%);
+  object-fit: contain;          /* imagen completa, sin recortes */
+  object-position: center bottom;
 }
 .ayuda-hero__wave {
   position: absolute;
-  top: 170px;
-  right: 26%;
-  width: 380px;
-  height: 120px;
-  z-index: 1;
+  z-index: 0;
+  top: 140px;
+  right: max(1.25rem, calc((100vw - var(--container)) / 2));
+  width: min(45%, 620px);
+  height: 160px;
+  opacity: 0.9;
 }
 
 .ayuda-hero__content {
   position: relative;
   z-index: 2;
+  max-width: var(--container);
+  /* "Volver al inicio" queda arriba; el título y su texto se centran en el espacio restante */
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.ayuda-hero__content > * {
+  max-width: 52%; /* el texto no se mete debajo de la imagen */
 }
 .ayuda-hero__head {
   display: flex;
   align-items: center;
   gap: var(--space-4);
-  margin-top: var(--space-5);
+  margin-top: auto; /* empuja el título hacia el centro */
 }
 .ayuda-hero__icon {
   width: 86px;
@@ -54,6 +66,7 @@
   font-size: clamp(1.125rem, 1rem + 0.5vw, 1.5rem);
   line-height: 1.4;
   color: var(--ink-700);
+  margin-bottom: auto; /* junto con margin-top: auto del título, los centra */
 }
 
 /* ---------- Tarjetas de situaciones ---------- */
@@ -159,7 +172,17 @@
 }
 @media (max-width: 900px) {
   .ayuda-hero {
-    padding-top: 0;
+    display: block;
+    min-height: 0;
+  }
+  .ayuda-hero__content > * {
+    max-width: none;
+  }
+  .ayuda-hero__head {
+    margin-top: var(--space-4);
+  }
+  .ayuda-hero__lead {
+    margin-bottom: 0;
   }
   .ayuda-hero__media {
     position: relative;
@@ -168,9 +191,8 @@
     margin-bottom: var(--space-4);
   }
   .ayuda-hero__media img {
-    object-position: center 30%;
-    -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent);
-    mask-image: linear-gradient(180deg, #000 70%, transparent);
+    object-fit: contain;
+    object-position: center bottom;
   }
   .ayuda-hero__wave {
     display: none;

@@ -16,7 +16,7 @@ export default function Experiencia() {
     <div className="page feed">
       <section className="feed-hero">
         <div className="feed-hero__media" aria-hidden="true">
-          <img src={asset('/img/hero-feed.jpg')} alt="" width="825" height="520" />
+          <img src={asset('/img/hero-feed.png')} alt="" width="825" height="520" />
         </div>
         <Wave className="feed-hero__wave" d="M10 260 C 40 120, 140 40, 300 30" viewBox="0 0 310 270" />
         <div className="container feed-hero__content">

@@ -1,24 +1,50 @@
+/* ================================================================
+   Pasos (izquierda) + video(s) (derecha)
+   - Un video:  columna 40 %, video centrado junto a los pasos
+   - Dos videos: columna de 400 px, videos uno debajo del otro
+   ================================================================ */
 .categoria__grid {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); /* 60 % / 40 % */
-  gap: var(--space-4);
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); /* un video: 60 % / 40 % */
+  gap: var(--space-5);
   margin: var(--space-2) 0 var(--space-5);
+  align-items: center; /* un video: centrado a la altura de los pasos */
+}
+.categoria__grid--dos {
+  grid-template-columns: minmax(0, 1fr) 400px; /* ← ancho con 2 videos */
   align-items: start;
 }
 
-.categoria__steps,
-.categoria__side {
-  padding: 1.5rem 1.5rem 1.5rem;
+.categoria__steps {
+  padding: 1.5rem;
   border-radius: var(--radius-lg);
   background: var(--white);
   border: 1px solid var(--line);
   box-shadow: var(--shadow-md);
 }
-/* Columna derecha: solo el video. Se mantiene visible al desplegar los pasos. */
+
+/* Columna de video(s) */
 .categoria__side {
-  align-self: center;
-  padding: 0.75rem;
-  background: rgba(255, 255, 255, 0.75);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4); /* ← espacio entre videos */
+}
+.categoria__grid--dos .categoria__side {
+  position: sticky; /* los dos videos se quedan a la vista al bajar */
+  top: calc(var(--header-h) + 1rem);
+}
+
+/* Cada video en su propia tarjeta blanca */
+.categoria__side .video-card {
+  padding: 0.5rem;
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+}
+.categoria__side .video-card__frame {
+  overflow: hidden;
+  border-radius: var(--radius-md);
 }
 
 .categoria__h2 {
@@ -27,15 +53,24 @@
   font-weight: 700;
 }
 
-/* Versión celular: pasos → video → descarga */
+/* ---------- Laptop: con dos videos, columna un poco más angosta ---------- */
+@media (max-width: 1200px) {
+  .categoria__grid--dos {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+}
+
+/* ---------- Tablet y celular: pasos → videos → descarga ---------- */
 @media (max-width: 960px) {
-  .categoria__grid {
+  .categoria__grid,
+  .categoria__grid--dos {
     grid-template-columns: 1fr;
+    align-items: start;
   }
   .categoria__steps {
     padding: 1.1rem 0.75rem;
   }
-  .categoria__side {
-    position: static;
+  .categoria__grid--dos .categoria__side {
+    position: static; /* en celular no se quedan fijos */
   }
 }

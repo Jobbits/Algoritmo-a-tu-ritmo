@@ -12,7 +12,7 @@ export default function Ayuda() {
     <div className="page ayuda">
       <section className="ayuda-hero">
         <div className="ayuda-hero__media" aria-hidden="true">
-          <img src={asset('/img/hero-ayuda.jpg')} alt="" width="670" height="297" />
+          <img src={asset('/img/hero-ayuda.png')} alt="" />
         </div>
         <Wave
           className="ayuda-hero__wave"

@@ -16,7 +16,7 @@ export default function Home() {
       <section className="home-hero" aria-labelledby="home-title">
         <div className="home-hero__media" aria-hidden="true">
           <Wave className="home-hero__wave" />
-          <img src={asset('/img/hero-home.jpg')} alt="" width="638" height="666" fetchpriority="high" />
+          <img src={asset('/img/hero-home.png')} alt="" width="638" height="666" fetchpriority="high" />
         </div>
         <Wave
           className="home-hero__wave-left"

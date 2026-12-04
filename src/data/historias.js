@@ -26,7 +26,7 @@ export const historias = [
     pilar: 'convivencia',
     title: 'Un comentario también puede hacer daño',
     teaser: 'Recibes comentarios ofensivos en tus redes. ¿Cómo reaccionas?',
-    image: '/img/story-1.jpg',
+    image: '/img/story-1.png',
     art: '/img/comic-1.jpg',
     ayuda: 'ciberacoso-y-odio',
     preguntas: [
@@ -71,7 +71,7 @@ export const historias = [
     pilar: 'convivencia',
     title: '¿Ves una agresión en redes?',
     teaser: 'Presencias un caso de acoso a un compañero. ¿Qué puedes hacer?',
-    image: '/img/story-2.jpg',
+    image: '/img/story-2.png',
     art: '/img/story-2.jpg',
     ayuda: 'ciberacoso-y-odio',
     preguntas: [
@@ -115,7 +115,7 @@ export const historias = [
     pilar: 'identidad',
     title: 'Una foto no cuenta toda la historia',
     teaser: 'Ves publicaciones “perfectas” y empiezas a compararte. ¿Cómo lo manejas?',
-    image: '/img/story-3.jpg',
+    image: '/img/story-3.png',
     art: '/img/story-3.jpg',
     ayuda: 'autoestima-y-comparacion',
     preguntas: [
@@ -159,7 +159,7 @@ export const historias = [
     pilar: 'seguridad',
     title: 'La oferta que no podía esperar',
     teaser: 'Recibes un enlace con una promoción increíble. ¿Es confiable?',
-    image: '/img/story-4.jpg',
+    image: '/img/story-4.png',
     art: '/img/story-4.jpg',
     ayuda: 'estafas-y-fraudes',
     preguntas: [

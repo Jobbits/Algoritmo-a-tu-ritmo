@@ -235,3 +235,6 @@ ol {
     scroll-behavior: auto !important;
   }
 }
+.spark {
+  display: none !important;
+}

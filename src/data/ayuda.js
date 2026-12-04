@@ -76,7 +76,7 @@ export const categorias = [
     ],
     video: {
       poster: '/img/video-estafas.jpg',
-      src: '',
+      src: 'https://www.youtube.com/watch?v=Xn5ynmJsGPM',
       captions: '',
       title: '¿Cómo reconocer una estafa digital?',
       who: 'Experta en seguridad digital',
@@ -154,7 +154,15 @@ export const categorias = [
     ],
     video: {
       poster: '/img/video-ciberacoso.jpg',
-      src: '',
+      src: 'https://www.youtube.com/watch?v=WETDFPrdQpQ',
+      captions: '',
+      title: '¿Qué es el ciberacoso y cómo puedo enfrentarlo?',
+      who: 'Especialista en bienestar digital',
+      desc: 'Conoce qué es el ciberacoso, cómo identificarlo y qué acciones puedes tomar.',
+    },
+    video2: {
+      poster: '/img/video-ciberacoso.jpg',
+      src: 'https://www.youtube.com/watch?v=GF8XZ0hus7E',
       captions: '',
       title: '¿Qué es el ciberacoso y cómo puedo enfrentarlo?',
       who: 'Especialista en bienestar digital',
@@ -192,7 +200,7 @@ export const categorias = [
     cardText: 'Situaciones en redes que afectan cómo te sientes.',
     title: 'Autoestima y comparación',
     intro: '¿Sientes presión al comparar tu vida con lo que ves en redes? Descubre cómo cuidar tu bienestar digital.',
-    phone: '/img/phone-autoestima.jpg',
+    phone: '/img/',
     pasos: [
       {
         icon: Eye,
@@ -232,7 +240,7 @@ export const categorias = [
     ],
     video: {
       poster: '/img/video-autoestima.jpg',
-      src: '',
+      src: 'https://youtu.be/Z6Qm4lV4hk0?si=VSjgf3W_vBYJQkNf',
       captions: '',
       title: '¿Por qué a veces nos comparamos en redes?',
       who: 'Conoce más sobre el impacto digital',
@@ -310,7 +318,7 @@ export const categorias = [
     ],
     video: {
       poster: '/img/video-privacidad.jpg',
-      src: '',
+      src: 'https://www.youtube.com/watch?v=SwRUVJt6zu0',
       captions: '',
       title: '¿Cómo proteger tus cuentas y datos personales?',
       who: 'Especialista en seguridad digital',

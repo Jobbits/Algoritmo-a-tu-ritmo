@@ -19,8 +19,6 @@
   top: 0;
   height: 200px;
   width: auto;
-  -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
-  mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
 }
 
 .page-hero__content {
