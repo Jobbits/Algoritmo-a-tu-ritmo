@@ -2,28 +2,27 @@
 .home-hero {
   position: relative;
   overflow: hidden;
-  min-height: min(680px, calc(100vh - var(--header-h) - 130px));
+  min-height: 900px; /* ← alto del encabezado: define el tamaño de la imagen en computadora */
   background: var(--grad-hero);
   padding: clamp(2.5rem, 5vw, 3.75rem) 0 clamp(3rem, 5vw, 3.5rem);
+  display: flex;
+  align-items: center; /* texto centrado a la altura de la imagen */
 }
 
+/* Imagen principal (computadora) */
 .home-hero__media {
   position: absolute;
   top: 0;
-  right: 0;
   bottom: 0;
-  width: min(46%, 720px);
+  right: max(1.25rem, calc((100vw - var(--container)) / 2)); /* alineada con el contenido */
+  width: min(50%, 800px); /* ← ancho */
 }
 .home-hero__media img {
   position: relative;
-  object-fit: cover;
-  object-position: center top; 
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 30% top;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.6) 18%, #000 34%);
-  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.6) 18%, #000 34%);
+  object-fit: contain;        /* se ve completa, sin recortes */
+  object-position: right top; /* arriba a la derecha: las caras no quedan detrás de las tarjetas */
 }
 .home-hero__wave {
   position: absolute;
@@ -236,32 +235,38 @@
 }
 
 /* ================= RESPONSIVE ================= */
+/* Laptop */
 @media (max-width: 1180px) {
+  .home-hero {
+    min-height: 720px;
+  }
   .home-hero__media {
-   top: auto !important;
-  bottom: 0 !important;
-  width: min(30%, 600px) !important; /* ← ancho máximo */
-  height: 60% !important;  
+    width: 50%;
   }
   .home-cards {
     grid-template-columns: repeat(2, minmax(0, 360px));
   }
 }
 
+/* Tablet y celular: imagen arriba, a todo el ancho */
 @media (max-width: 900px) {
   .home-hero {
+    display: block;
+    min-height: 0;
     padding-top: 0;
   }
   .home-hero__media {
     position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
     width: 100%;
-    height: 320px;
-    margin-bottom: var(--space-5);
+    height: 420px; /* ← alto de la imagen en celular */
+    margin-bottom: var(--space-4);
   }
   .home-hero__media img {
-    -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
-    mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
-    object-position: center 20%;
+    object-fit: contain;
+    object-position: center bottom;
   }
   .home-hero__wave,
   .home-hero__wave-left {
