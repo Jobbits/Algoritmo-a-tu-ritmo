@@ -2,31 +2,39 @@
 .home-hero {
   position: relative;
   overflow: hidden;
-  min-height: 900px; /* ← alto del encabezado: define el tamaño de la imagen en computadora */
+  min-height: 760px; /* alto del encabezado en computadora */
   background: var(--grad-hero);
   padding: clamp(2.5rem, 5vw, 3.75rem) 0 clamp(3rem, 5vw, 3.5rem);
   display: flex;
   align-items: center; /* texto centrado a la altura de la imagen */
 }
 
-/* Imagen principal (computadora) */
+/* Imagen principal (computadora): tamaño natural, arriba a la derecha.
+   Así las caras quedan por encima de las tarjetas y el degradado se aplica a la foto. */
 .home-hero__media {
   position: absolute;
   top: 0;
-  bottom: 0;
-  right: max(1.25rem, calc((100vw - var(--container)) / 2)); /* alineada con el contenido */
-  width: min(50%, 800px); /* ← ancho */
+  right: max(0px, calc((100vw - var(--container)) / 2 - 2rem));
+  width: min(54%, 880px); /* ← tamaño de la imagen en computadora */
+}
+/* Luz suave detrás de las personas (acabado) */
+.home-hero__media::before {
+  content: '';
+  position: absolute;
+  inset: 8% 4% 10% 14%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 46, 255, 0.16), rgba(0, 46, 255, 0) 70%);
+  filter: blur(10px);
 }
 .home-hero__media img {
   position: relative;
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: contain;        /* se ve completa, sin recortes */
-  object-position: right top; /* arriba a la derecha: las caras no quedan detrás de las tarjetas */
-  /* Degradado: se desvanece hacia la izquierda y hacia abajo */
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%), linear-gradient(180deg, #000 75%, transparent 100%);
+  height: auto;
+  /* Degradado: se funde hacia la izquierda (texto) y hacia abajo */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%), linear-gradient(180deg, #000 72%, transparent 100%);
   -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(90deg, transparent 0%, #000 30%), linear-gradient(180deg, #000 75%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 22%), linear-gradient(180deg, #000 72%, transparent 100%);
   mask-composite: intersect;
 }
 
@@ -34,13 +42,14 @@
 .home-hero__media-mobile {
   display: none;
 }
+/* Línea de ritmo: arriba, detrás de las personas (no cruza el texto) */
 .home-hero__wave {
   position: absolute;
-  z-index: 1;
-  left: -38%;
-  top: 46%;
-  width: 70%;
-  height: 26%;
+  z-index: 0;
+  left: 30%;
+  top: 0;
+  width: 75%;
+  height: 30%;
   opacity: 0.9;
 }
 .home-hero__wave-left {
@@ -248,7 +257,7 @@
 /* Laptop */
 @media (max-width: 1180px) {
   .home-hero {
-    min-height: 720px;
+    min-height: 640px;
   }
   .home-hero__media {
     width: 50%;
@@ -263,23 +272,39 @@
   .home-hero {
     display: block;
     min-height: 0;
+    padding: var(--space-5) 0 var(--space-6);
   }
   .home-hero__media {
     display: none; /* la imagen de computadora se oculta… */
   }
   .home-hero__media-mobile {
-    display: block; /* …y se muestra esta, debajo del texto */
-    height: 420px; /* ← alto de la imagen en celular */
-    margin: var(--space-4) -1.25rem 0; /* ocupa todo el ancho de la pantalla */
+    display: block; /* …y se muestra esta, justo debajo del texto */
+    position: relative;
+    margin: var(--space-3) -1.25rem 0; /* pegada al texto y a todo el ancho de la pantalla */
+  }
+  .home-hero__media-mobile::before {
+    content: '';
+    position: absolute;
+    inset: 10% 8% 12%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(0, 46, 255, 0.16), rgba(0, 46, 255, 0) 70%);
   }
   .home-hero__media-mobile img {
+    position: relative;
+    display: block;
     width: 100%;
-    height: 100%;
+    height: auto; /* tamaño natural: sin espacios vacíos */
+    max-height: 420px;
     object-fit: contain;
-    object-position: center bottom;
-    /* Degradado arriba y abajo para que se funda con el fondo */
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 15%, #000 78%, transparent 100%);
-    mask-image: linear-gradient(180deg, transparent 0%, #000 15%, #000 78%, transparent 100%);
+    /* Degradado suave abajo para que se funda con las tarjetas */
+    -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 80%, transparent 100%);
+  }
+  .home-hero__lead {
+    margin-top: var(--space-3);
+  }
+  .home-cards {
+    margin-top: var(--space-2);
   }
   .home-hero__wave,
   .home-hero__wave-left {
