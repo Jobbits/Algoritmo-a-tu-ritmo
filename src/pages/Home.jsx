@@ -36,7 +36,10 @@ export default function Home() {
             Internet también es parte de tu vida. Aprende a tomar decisiones más conscientes y encuentra ayuda cuando
             la necesites.
           </p>
-
+            {/* Imagen solo para celular: aparece después del título y el texto */}
+          <div className="home-hero__media-mobile" aria-hidden="true">
+            <img src={asset('/img/hero-home.png')} alt="" />
+          </div>
           <div className="home-cards">
             <Link to="/ayuda" className="home-card home-card--primary">
               <span className="home-card__icon">

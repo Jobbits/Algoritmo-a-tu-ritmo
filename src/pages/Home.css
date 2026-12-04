@@ -23,6 +23,16 @@
   height: 100%;
   object-fit: contain;        /* se ve completa, sin recortes */
   object-position: right top; /* arriba a la derecha: las caras no quedan detrás de las tarjetas */
+  /* Degradado: se desvanece hacia la izquierda y hacia abajo */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%), linear-gradient(180deg, #000 75%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 30%), linear-gradient(180deg, #000 75%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* Imagen solo para celular (oculta en computadora) */
+.home-hero__media-mobile {
+  display: none;
 }
 .home-hero__wave {
   position: absolute;
@@ -248,25 +258,28 @@
   }
 }
 
-/* Tablet y celular: imagen arriba, a todo el ancho */
+/* Tablet y celular: primero el título y el texto, luego la imagen */
 @media (max-width: 900px) {
   .home-hero {
     display: block;
     min-height: 0;
-    padding-top: 0;
   }
   .home-hero__media {
-    position: relative;
-    top: auto;
-    right: auto;
-    bottom: auto;
-    width: 100%;
-    height: 420px; /* ← alto de la imagen en celular */
-    margin-bottom: var(--space-4);
+    display: none; /* la imagen de computadora se oculta… */
   }
-  .home-hero__media img {
+  .home-hero__media-mobile {
+    display: block; /* …y se muestra esta, debajo del texto */
+    height: 420px; /* ← alto de la imagen en celular */
+    margin: var(--space-4) -1.25rem 0; /* ocupa todo el ancho de la pantalla */
+  }
+  .home-hero__media-mobile img {
+    width: 100%;
+    height: 100%;
     object-fit: contain;
     object-position: center bottom;
+    /* Degradado arriba y abajo para que se funda con el fondo */
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 15%, #000 78%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 15%, #000 78%, transparent 100%);
   }
   .home-hero__wave,
   .home-hero__wave-left {
